@@ -28,13 +28,25 @@ packaged e.g. in [andrej-karpathy-skills](https://github.com/jason-wjs/andrej-ka
      Until the answers are written here, ask before changing these instructions
      and before the first kx create, kx publish, or kx add-reader.
 
-     Record the option they picked for each choice (Default, From this repo, Synthesis, or Other):
-     - Integration: Copy, Submodule, Fork and clone, or Custom
-     - Which instructions the owner changed
-     - Whether import and refresh may push (template default: commit locally and do not push)
-     - Which export sections are in (working on, blockers, ideas, insights, updates,
-       conversation extracts, and any others they selected)
-     - Forwarding: None, All, Chatham House, or Other
-     - Whether each publication needs a fresh explicit request
-     - How imports are used (template default: pull at the start of a conversation)
+     Write the block in the same turn you receive the answer, and tell them this filename.
+     If they switch path, replace the old Path line in that same turn.
+     A fast-path confirmation records the publishing defaults in one pass.
+     An import-only answer records the feed and when to refresh, and nothing else, until
+     they later pick walk through or fast path.
+
+     Shape to fill in:
+     - Path: Import only, Walk through, or Fast path
+     - Feed: the URL, for an import
+     - Refresh: start of a conversation, when you update this project,
+       only when they ask, or the moment they named
+     - Instructions changed: their answer, or "no changes"
+       `bin/kx import` and `bin/kx refresh` commit locally and do not push.
+     - Publishing, if they chose it:
+       - Integration: Copy, Submodule, Fork and clone, or Custom
+       - When to refresh imports (same four answers)
+       - When to save and publish exports (ask for both, save then ask before publish,
+         fully automatic, or other)
+       - Which export sections are in (working on, blockers, ideas, insights, updates,
+         conversation extracts, and any others they selected)
+       - Forwarding: None, All, Chatham House, or Other
 -->

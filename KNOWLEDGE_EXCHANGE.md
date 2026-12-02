@@ -62,7 +62,7 @@ bin/kx add-reader general carol
 
 `publish` sends the current committed export tree. It does nothing if that tree matches the previous publication. Pass `--message` when you want the publication commit to say what changed. The command appends `Source-Commit: <full private SHA>` itself. It does not copy the private commit message.
 
-`import alice general` on a GitHub origin `https://github.com/<you>/...` uses `https://github.com/alice/knowledge-general.git` and checks it out at `knowledge-import/alice/general`. An SSH origin uses `git@github.com:alice/knowledge-general.git`. Other hosts need `--url`.
+`import alice general` on a GitHub origin `https://github.com/<you>/...` uses `https://github.com/alice/knowledge-general.git` and checks it out at `knowledge-import/alice/general`. An SSH origin uses `git@github.com:alice/knowledge-general.git`. Other hosts need `--url`. A plain submodule add uses that same folder: `https://github.com/GunnarZarncke/knowledge-tsa` goes to `knowledge-import/GunnarZarncke/tsa`, because the repository is named `knowledge-<feed>`.
 
 `refresh` fetches the publisher's `main` tip, including a rewritten history, and commits the new submodule pointer when it changed. A dirty submodule is left alone.
 

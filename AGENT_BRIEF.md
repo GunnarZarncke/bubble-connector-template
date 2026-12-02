@@ -25,19 +25,12 @@ Rules:
 
 - Use only sources the owner allowed for this audience.
 - **Do not fabricate facts.** If the source is thin, write less and mark it.
-- Do not export phone numbers, secrets, credentials, or unverified SIMULATED files.
+- Do not export phone numbers, secrets, credentials.
 - Do not copy material from `knowledge-import/` into the feed except as its Forwarding section
   allows: None, All, Chatham House (the point, not the speaker, attributed only to a bubble
   connector), or Other.
 - Do not add `BUBBLE.md`. `bin/kx publish` writes that note into the published repository.
 - Do not run `bin/kx create`, `bin/kx publish`, or `bin/kx add-reader` as part of drafting.
-- A **SIMULATED FILE** header is required on every file the person has not reviewed:
-
-```text
-> **SIMULATED FILE** — generated <date> by an LLM agent for the Bubble Connector.
-> NOT written by <Name>. May contain errors. Not for publication until reviewed.
-> Sources actually read: <list>.
-```
 
 Replace that header with **Owner-written** or **DISTILLED FILE** only after review.
 
