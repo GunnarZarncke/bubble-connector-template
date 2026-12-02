@@ -9,19 +9,27 @@
 You are drafting one feed for **<PROJECT_NAME>**. The prompt names the feed, the audience, and
 the source material the owner said may be used.
 
+The host repository's layout follows the workflow the owner picked. The feed does not.
 Write only under `knowledge-export/<feed>/`:
 
-- `index.md` — what this feed is and who it is for.
-- `<date>_<feed>_SUMMARY.md` — current state a reader should see.
+- `index.md` — a **Usage** section, then a **Forwarding** section.
+- `<date>_<feed>_SUMMARY.md` — Usage, Forwarding, then the current collaboration pulse.
 - `<date>_<feed>_LOG.md` — append-only journal of what this feed has disclosed.
+
+Use only the sections the owner selected. The usual set is: what the project is, working on,
+blockers, what would help, ideas, errors and negative results, insights, updates, and
+conversation extracts. Link to sources. You may say how to ask for access. Do not copy a
+repository, a database, or the private journal into the feed.
 
 Rules:
 
 - Use only sources the owner allowed for this audience.
 - **Do not fabricate facts.** If the source is thin, write less and mark it.
 - Do not export phone numbers, secrets, credentials, or unverified SIMULATED files.
-- Do not copy material from `knowledge-import/` into the feed unless republishing is allowed
-  for this audience.
+- Do not copy material from `knowledge-import/` into the feed except as its Forwarding section
+  allows: None, All, Chatham House (the point, not the speaker, attributed only to a bubble
+  connector), or Other.
+- Do not add `BUBBLE.md`. `bin/kx publish` writes that note into the published repository.
 - Do not run `bin/kx create`, `bin/kx publish`, or `bin/kx add-reader` as part of drafting.
 - A **SIMULATED FILE** header is required on every file the person has not reviewed:
 

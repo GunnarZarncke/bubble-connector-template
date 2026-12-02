@@ -8,6 +8,8 @@ unset CDPATH
 export GIT_TERMINAL_PROMPT=0
 
 ZERO_OID="0000000000000000000000000000000000000000"
+BUBBLE_NOTE="BUBBLE.md"
+TEMPLATE_URL="https://github.com/GunnarZarncke/bubble-connector-template"
 
 die() {
   echo "kx: $*" >&2
@@ -208,6 +210,9 @@ validate_export_tree() {
       die "Export contains an unexpected ${type} (${path})."
     fi
     base=${path##*/}
+    if [[ "$path" == "$BUBBLE_NOTE" ]]; then
+      die "Export contains ${BUBBLE_NOTE}. Leave that name out; publish adds the bubble connector note."
+    fi
     case "$base" in
       .env|.env.*|credentials.json|credentials.*|id_rsa|id_dsa|id_ed25519|id_ecdsa|*.pem|*.p12|*.pfx)
         die "Export contains a disallowed file (${path})."
@@ -223,6 +228,34 @@ validate_export_tree() {
         ;;
     esac
   done < <(git ls-tree -r -z "$tree")
+}
+
+bubble_note() {
+  cat <<EOF
+# Bubble Connector Knowledge Feed
+
+This repository is a knowledge feed. It contains a history of selected information shared by its author. 
+
+The Bubble Connector repository explains the format and how to publish or subscribe:
+
+${TEMPLATE_URL}
+EOF
+}
+
+# The publication tree is the export directory plus BUBBLE.md.
+# The note is written here so every exported repository points at the template.
+publication_tree() {
+  local source_tree=$1 index blob tree
+  if git ls-tree --name-only "$source_tree" | grep -qx "$BUBBLE_NOTE"; then
+    die "Export contains ${BUBBLE_NOTE}. Leave that name out; publish adds the bubble connector note."
+  fi
+  index=$(mktemp)
+  blob=$(bubble_note | git hash-object -w --stdin) || { rm -f "$index"; exit 1; }
+  GIT_INDEX_FILE=$index git read-tree "$source_tree" || { rm -f "$index"; exit 1; }
+  GIT_INDEX_FILE=$index git update-index --add --cacheinfo "100644,${blob},${BUBBLE_NOTE}" || { rm -f "$index"; exit 1; }
+  tree=$(GIT_INDEX_FILE=$index git write-tree) || { rm -f "$index"; exit 1; }
+  rm -f "$index"
+  printf '%s\n' "$tree"
 }
 
 read_remote_main() {
@@ -292,7 +325,7 @@ abort_diverged() {
 
 publish_feed() {
   local feed=$1 message=$2 confirm=$3
-  local export remote ref source tree previous remote_head old_tree parents new subject old
+  local export remote ref source export_tree tree previous remote_head old_tree parents new subject old
   validate_component "$feed" "feed"
   require_git_repo
   export=$(export_path_for "$feed")
@@ -300,8 +333,8 @@ publish_feed() {
   ref=$(ref_for "$feed")
   ensure_export_committed "$feed"
   source=$(git rev-parse HEAD)
-  tree=$(git rev-parse "${source}:${export}")
-  validate_export_tree "$tree"
+  export_tree=$(git rev-parse "${source}:${export}")
+  validate_export_tree "$export_tree"
   git config --get "remote.${remote}.url" >/dev/null 2>&1 || die "No remote ${remote}. Run 'kx create ${feed}' or add that remote."
   case "$remote" in
     kx-export-*) ;;
@@ -323,6 +356,7 @@ publish_feed() {
     fi
     die "Remote already matches the trusted ref (${previous:-<absent>}), not ${confirm}."
   fi
+  tree=$(publication_tree "$export_tree")
   if [[ -n "$previous" ]]; then
     old_tree=$(git rev-parse "${previous}^{tree}")
     if [[ "$tree" == "$old_tree" ]]; then

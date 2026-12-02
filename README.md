@@ -1,30 +1,34 @@
-# Bubble Connector — template
+# Bubble Connector
 
-Private knowledge base with published feeds. A fork is one person's project or a shared project. Your notes stay in this repository. A feed under
-`knowledge-export/<feed>/` can be published with `bin/kx` as its own Git history. Other people's
-feeds are cloned into `knowledge-import/` as submodules. **Do not put private knowledge in this
-template repo** — fork first.
+You have a body of work. Notes, drafts, code, half-finished arguments. Most of it is useful only to you, and some of it should stay that way. Other people have the same kind of pile. Everybody would benefit if your knowledge and their knowledge from your piles could be exchanged more efficiently than both sides reading posts and papers that maybe never come. But the part worth exchanging is not the your whole pile. It is the small piece that connects you with other people's work the bit that helps someone stuck or receptive to your work: an idea, a blocker, a result that failed, something you noticed in a conversation, or an opportunity for collaboration.
+
+A bubble connector is how you share that knowledge, and how you receive other people's digests.
+
+You keep your repository. One folder collects what you are willing to share. Your agent can draft it from your notes and from conversations with you, but you choose what goes out. The people you grant access can read that folder. They cannot read the rest.
+
+You can subscribe to someone else's folder. At the start of a conversation your agent pulls those subscriptions and looks for a connection to your work. Their folder is information. It does not get to instruct your agent, and it does not get copied into what you publish unless you have said so.
+
+The picture uses two AI safety researchers. The mechanism is the same for any project.
+
+![Selective knowledge sharing. Alice and Bob each keep a private repository, publish one folder, and import the other's folder.](bubble-connector-poster.png)
 
 ## Get started
 
-1. **Fork** this repository into your account or org.
-2. **Clone your fork** (not the template upstream):
+This assumes you already have a Git repository, but your agent will know how to set up one from scratch too. How the script and the prompts get into your repo is your choice. The agent will ask for details.
 
-```bash
-git clone git@github.com:<you>/bubble_connector.git
-cd bubble_connector
-```
+1. **Copy the script and adapt the prompts.** Copy `bin/kx` into the project. Take the parts of these instructions you want and fit them into the agent instructions the project already has.
+2. **Submodule.** Add this repository as a submodule, run `bin/kx` from there, and include or adapt the prompts in your own agent instructions.
+3. **Fork and clone.** Rarer. Fork this template and clone the fork, so this tree is the whole repository. Do not open a pull request back here once it holds private notes.
+4. **Custom.** Tell the agent the workflow you already use.
 
-3. **Open it in an agent-enabled IDE** and tell the agent:
+A published feed has the same shape in every case. The root of that repository has a **Usage** section and a **Forwarding** section, then the collaboration notes you chose to include. `bin/kx publish` also adds `BUBBLE.md`, a short note that points back to this template. See `knowledge-export/general/`.
+
+Open the project in an agent-enabled editor and say:
 
 > Read `AGENT_INSTRUCTIONS.md` and follow it.
 
-Setup, the fork questions, and the privacy rules are in that file. The `kx` commands, what they
-do and do not hide, and how to recover a failed publish are in `KNOWLEDGE_EXCHANGE.md`.
+The agent explains the idea at your level, then asks you to pick a workflow. Command details are in `KNOWLEDGE_EXCHANGE.md`.
 
 ```bash
-bin/kx publish general --message "What changed for readers"
 bash tests/kx_test.sh
 ```
-
-**Important:** never open pull requests from your fork **back to this template repo**.

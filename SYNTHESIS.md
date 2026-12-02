@@ -22,8 +22,7 @@ Example feed shipped with the template. Replace it before the first publication.
 
 **Discloses:** (what this feed is allowed to contain)
 
-**Withholds:** private journal, other feeds, and everything under `knowledge-import/` unless a
-Fork decision explicitly allows republishing.
+**Withholds:** private journal, other feeds, and imports. See Forwarding in the feed.
 
 ---
 
@@ -51,5 +50,6 @@ Fork decision explicitly allows republishing.
 - An export feed is the disclosure. The private journal and this file stay here.
 - Each publication commit records `Source-Commit` with the full private SHA. Readers see that hash.
 - Adding a reader exposes the feed's existing history.
-- Imported knowledge can inform a private note when the user asks. It does not by itself become part of an export.
-- If a connection would require republishing imported material, say so and wait for an explicit decision.
+- Imported knowledge can inform a private note when the user asks to store it.
+- Each export's Forwarding section is one of: None, All, Chatham House (the point, not the speaker, attributed only to a bubble connector), or Other.
+- A connection that would repeat an import follows that section. It does not follow a guess.

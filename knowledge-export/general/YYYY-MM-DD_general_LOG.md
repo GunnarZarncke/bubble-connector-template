@@ -9,3 +9,4 @@
 YYYY-MM-DD — *feed created*
 
 [decided] Opened the example `general` feed for <PROJECT_NAME>. Nothing here has been published.
+Forwarding is None until the owner picks another rule.

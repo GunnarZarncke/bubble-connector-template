@@ -281,7 +281,12 @@ in_repo "$PUB" git remote add kx-export-general "$GENERAL_BARE"
 
 run_ok "initial publish" in_repo "$PUB" "$KX" publish general --message "Initial disclosure to general"
 PUB1=$(git -C "$PUB" rev-parse refs/kx/published/general)
-[[ "$(git -C "$PUB" rev-parse "${PUB1}^{tree}")" == "$(git -C "$PUB" rev-parse "HEAD:knowledge-export/general")" ]] || fail "publication tree is not the export directory"
+[[ "$(git -C "$PUB" rev-parse "${PUB1}:index.md")" == "$(git -C "$PUB" rev-parse "HEAD:knowledge-export/general/index.md")" ]] || fail "publication dropped the export file"
+[[ "$(git -C "$PUB" rev-parse "${PUB1}^{tree}")" != "$(git -C "$PUB" rev-parse "HEAD:knowledge-export/general")" ]] || fail "publication tree omitted the bubble note"
+case "$(git -C "$PUB" show "${PUB1}:BUBBLE.md")" in
+  *https://github.com/GunnarZarncke/bubble-connector-template*) ;;
+  *) fail "publication note does not refer to the template" ;;
+esac
 if git -C "$PUB" rev-parse "${PUB1}^" >/dev/null 2>&1; then
   fail "initial publication has a parent"
 fi
@@ -472,6 +477,12 @@ printf 'version https://git-lfs.github.com/spec/v1\noid sha256:abc\nsize 1\n' >"
 in_repo "$PUB" git add -f knowledge-export/checks/data.bin
 in_repo "$PUB" git commit -q -m "add lfs pointer"
 expect_fail "lfs pointer" "Git LFS" in_repo "$PUB" "$KX" publish checks
+in_repo "$PUB" git rm -q knowledge-export/checks/data.bin
+mkdir -p "$PUB/knowledge-export/checks"
+echo "mine" >"$PUB/knowledge-export/checks/BUBBLE.md"
+in_repo "$PUB" git add knowledge-export/checks/BUBBLE.md
+in_repo "$PUB" git commit -q -m "add reserved note"
+expect_fail "reserved bubble note" "BUBBLE.md" in_repo "$PUB" "$KX" publish checks
 ok "export validation"
 
 # --- import, refresh, readers ---

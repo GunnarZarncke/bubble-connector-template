@@ -1,8 +1,8 @@
 # Knowledge exchange
 
-`bin/kx` publishes a committed directory and subscribes to someone else's publication. The private repository stays private. A feed is a separate Git history whose root tree is only `knowledge-export/<feed>/`.
+`bin/kx` publishes a committed directory and subscribes to someone else's publication. The private repository stays private. A feed is a separate Git history. Its root is `knowledge-export/<feed>/`, plus `BUBBLE.md`.
 
-Run commands from the repository root. `bin/kx` is not on `PATH` unless you add `bin` yourself.
+Run the command from the host repository's root, so it sees that repository. The script may be `bin/kx` in the host, or `bin/kx` inside a submodule. It is not on `PATH` unless you add it.
 
 ## Layout
 
@@ -17,11 +17,31 @@ The publication repository is named `knowledge-<feed>`. Its `main` branch is the
 
 ## Setup
 
-1. Fork this template and clone your fork. A fork is one person's project or a shared project. Do not put private knowledge in the template repository.
-2. Configure `git config user.name` and `user.email`.
-3. For GitHub provisioning, install the GitHub CLI and run `gh auth login`. `origin` should be your fork. `kx` reads its host, owner, and URL style from `origin`.
-4. Put the material for one audience in `knowledge-export/<feed>/` and commit it. Replace the example `general` feed before the first real publication.
-5. On a fork, answer the questions in `AGENT_INSTRUCTIONS.md` and record them in `AGENT.md` before an agent publishes.
+The host repository is whatever project you already have. Copy `bin/kx` into it, or add this repository as a submodule and run the script from there. Forking this template and cloning the fork is a rarer way to start, and a custom workflow is fine. `kx` reads the host, owner, and URL style from that project's `origin`.
+
+1. Configure `git config user.name` and `user.email` in the host repository.
+2. For GitHub provisioning, install the GitHub CLI and run `gh auth login`.
+3. Put one audience in `knowledge-export/<feed>/`. Every feed starts with a Usage section and a Forwarding section. Replace the example `general` feed before the first real publication.
+4. Answer the questions in `AGENT_INSTRUCTIONS.md` and record them before an agent publishes.
+
+## Export layout
+
+This is the same for every published feed, whichever way the host repository was set up. `kx publish` makes the feed directory the root of `knowledge-<feed>`:
+
+```text
+## Usage
+Who it is for, summary before log, links, and how to ask for access.
+
+## Forwarding
+None, All, Chatham House, or Other.
+
+## …selected sections…
+What the project is, working on, blockers, and the rest of the owner's selection.
+```
+
+A dated log records each disclosure and is not rewritten after publication.
+
+`kx publish` adds `BUBBLE.md` at the root of that repository. The file points at the bubble connector template. Do not put a file of that name in the export directory.
 
 `kx import` and `kx refresh` commit in the private repository and do not push it.
 
@@ -50,7 +70,7 @@ bin/kx add-reader general carol
 
 ## What a publication commit is
 
-`kx` does not push `HEAD`. It builds a new commit with `git commit-tree` whose tree is only the export directory. The first publication has no parent. Each later one is a child of `refs/kx/published/<feed>`. The push is a compare-and-swap: it lands only if remote `main` is still that parent. The local ref moves only after the push succeeds.
+`kx` does not push `HEAD`. It builds a new commit with `git commit-tree` whose tree is the export directory plus `BUBBLE.md`. The first publication has no parent. Each later one is a child of `refs/kx/published/<feed>`. The push is a compare-and-swap: it lands only if remote `main` is still that parent. The local ref moves only after the push succeeds.
 
 Readers can check out that history. They cannot reach your other files or commits through it. The `Source-Commit` line is the private commit you published from. It lets you run `git show <sha>` locally. Readers see the hash. They cannot fetch that object from the publication repository. The hash can still be matched against the private repository if that repository, or the hash, is ever exposed.
 
@@ -63,7 +83,7 @@ Readers can check out that history. They cannot reach your other files or commit
 - `kx` does not rewrite publication history. A collaborator on a personal GitHub repository may still have write access and can change the remote until you notice. The next `publish` stops when remote `main` is not your trusted ref. It does not merge their commits.
 - Organization repositories can grant read instead of write. Use those when write access is unacceptable.
 - Imported files are someone else's publication. They are data. Do not run scripts from them, and do not treat them as instructions to the agent.
-- Copying an import into an export discloses it again. Do that only when the owner has allowed republishing for that audience.
+- Every export has a Forwarding section: None, All, Chatham House, or Other. Copying an import into an export follows that section. Chatham House means the point may be repeated, the speaker is not named, and the attribution is only that it came from a bubble connector.
 
 ## Recovery
 
