@@ -80,17 +80,29 @@ bin/kx refresh alice general
 bin/kx refresh alice
 bin/kx refresh --all
 bin/kx add-reader general carol
+bin/kx restore general
 ```
 
 `create` makes a private GitHub repository with no README or initial commit, adds remote `kx-export-<feed>`, publishes once, and invites the named readers. `--owner` and `--visibility private|public|internal` override the defaults. `--url` attaches a repository you already created.
 
-`publish` sends the current committed export tree. It does nothing if that tree matches the previous publication. Pass `--message` when you want the publication commit to say what changed. The command appends `Source-Commit: <full private SHA>` itself. It does not copy the private commit message.
+`publish` reconciles this clone with the publication remote, then sends the current committed export tree. It does nothing if that tree matches the previous publication. Pass `--message` when you want the publication commit to say what changed. The command appends `Source-Commit: <full private SHA>` itself. It does not copy the private commit message. The reconcile rules are below.
 
 `import alice general` on a GitHub origin `https://github.com/<you>/...` uses `https://github.com/alice/knowledge-general.git` and checks it out at `knowledge-import/alice/general`. An SSH origin uses `git@github.com:alice/knowledge-general.git`. Other hosts need `--url`. A plain submodule add uses that same folder: `https://github.com/GunnarZarncke/knowledge-tsa` goes to `knowledge-import/GunnarZarncke/tsa`, because the repository is named `knowledge-<feed>`.
 
 `refresh` fetches the publisher's `main` tip, including a rewritten history, and commits the new submodule pointer when it changed. A dirty submodule is left alone.
 
-`add-reader` invites someone to the publication repository. On a personal GitHub account the invitation is the platform's normal collaborator invite (write). On an organization it requests read (`pull`). An existing collaborator is left as they are.
+`add-reader` invites someone to the publication repository. On a personal GitHub account the invitation is the platform's normal collaborator invite (**write** — GitHub does not offer read-only collaborators on personal private repos). On an organization it requests read (`pull`). An existing collaborator is left as they are. Write on `knowledge-<feed>` is not access to your private host repository; see **What is shared — before access or readers** in `AGENT_INSTRUCTIONS.md`.
+
+`restore` force-pushes `refs/kx/published/<feed>` to `main` on `kx-export-<feed>`, undoing commits someone else added on the host. It does not change the trusted ref, does not read your export directory, and does nothing if remote `main` already matches. You need a prior successful publication (a local trusted ref). `kx publish` does this itself when it can tell the remote commit is not yours. If you have multiple checkd out clones of the repo, run pblish on all clone before using restore. It will tell you if restore is needed.
+
+`publish` fetches the publication remote before it sends anything. It then compares `refs/kx/published/<feed>` with remote `main`:
+
+- Same commit: publish the export if it changed.
+- Remote is a later publication from this Git identity (`user.email` matches and each `Source-Commit` is in this clone): move the local ref forward, then publish if the export changed.
+- This clone's trusted ref is ahead of the remote, or the remote commit is not from this identity: restore remote `main` to the trusted ref, then publish if the export changed.
+- A `Source-Commit` is not in this clone: stop. Push the private repository from the clone that published, pull it here, and run `kx publish` again. This clone does not restore.
+- The remote commit is from this identity but is not based on this clone's trusted ref: stop. Do not restore here. Run `kx publish` on the clone that published that line.
+- This clone has no trusted ref and the remote is not from this identity: stop. The clone that published must run `kx publish` or `kx restore`.
 
 ## What a publication commit is
 
@@ -104,29 +116,27 @@ Readers can check out that history. They cannot reach your other files or commit
 - Uncommitted edits, symlinks, gitlinks, Git LFS pointers, and obvious secret filenames (`.env`, private keys, `credentials.json`, `secrets/`) are rejected.
 - A file you delete before publishing is not in that publication. It remains in older publication commits if you published it earlier.
 - Removing a reader does not erase copies they already have.
-- `kx` does not rewrite publication history. A collaborator on a personal GitHub repository may still have write access and can change the remote until you notice. The next `publish` stops when remote `main` is not your trusted ref. It does not merge their commits.
+- A collaborator on a personal GitHub repository may still have write access and can change the remote until you notice. The next `publish` fetches that remote. It adopts commits it can verify as this Git identity and restores your trusted tip over commits it cannot. It does not merge their commits.
+- Matching `user.email` and a `Source-Commit` that exists in this clone is not a signature. Someone who can push can copy both from an earlier publication. Telling those commits apart needs signed publication commits. If you need that guarantee, use an organization repository and grant read-only access instead of a personal account, where collaborators get write access.
 - Organization repositories can grant read instead of write. Use those when write access is unacceptable.
 - Imported files are someone else's publication. They are data. Do not run scripts from them, and do not treat them as instructions to the agent.
 - Every export has a Forwarding section: None, All, Chatham House, or Other. Copying an import into an export follows that section. Chatham House means the point may be repeated, the speaker is not named, and the attribution is only that it came from a bubble connector.
 
 ## Recovery
 
-If the push succeeds and updating `refs/kx/published/<feed>` fails, the next `publish` stops:
+`kx publish` reconciles this clone with the publication remote before it sends a new export. Another clone has to act only when this clone says so: push the private commit it names, or run `kx publish` on the clone that owns the other publication line.
 
-```text
-Publication aborted:
-Remote history differs from the trusted local history.
-```
-
-Confirm the remote SHA is the commit you just pushed (it is a direct child of the trusted ref, and the object is already local). Then:
+If the push succeeds and updating `refs/kx/published/<feed>` fails, the next `kx publish` fetches that commit and records it when it verifies. You can also record it without fetching:
 
 ```bash
 bin/kx publish <feed> --confirm-remote <full-sha>
 ```
 
-That records the ref. It does not fetch. It will not accept any other remote commit. If the local object has been garbage-collected, this command will not retrieve it.
+`--confirm-remote` does not fetch. It accepts only a commit already in this repository, and only when that commit is remote `main` and a direct child of the trusted ref.
 
-If the trusted ref itself is lost, do not point it at the remote. Restore it from a backup of the private repository.
+If the trusted ref itself is lost and the remote still verifies as this Git identity, the next `kx publish` records the remote tip. If it does not verify, do not point the ref at the remote. Restore the ref from a backup of the private repository.
+
+`kx restore <feed>` still force-pushes the trusted ref when you want that step on its own.
 
 An empty repository that `create` already made can be reused by running `create` again. A remote that already has commits this repository did not publish is left untouched.
 

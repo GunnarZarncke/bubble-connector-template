@@ -24,7 +24,8 @@ packaged e.g. in [andrej-karpathy-skills](https://github.com/jason-wjs/andrej-ka
 
 ## Fork decisions
 
-<!-- The agent fills this section in only after the owner answers.
+<!-- Sharing knowledge is sensitive: record choices here only after the owner explicitly answers
+     or confirms fast path — never infer from install alone.
      Until the answers are written here, ask before changing these instructions
      and before the first kx create, kx publish, or kx add-reader.
 
