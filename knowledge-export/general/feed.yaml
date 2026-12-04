@@ -1,0 +1,6 @@
+# Identity metadata only. Usage and Forwarding stay in index.md and *_SUMMARY.md.
+author: "<OWNER>"
+contact:
+type: person
+protocol: bubble-connector
+version: unset
