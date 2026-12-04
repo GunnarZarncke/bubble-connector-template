@@ -33,7 +33,7 @@ Publishing needs the script and the prompts in your repo. How they get there is 
 
 A published feed has the same shape in every case. The root of that repository has a **Usage** section and a **Forwarding** section, then the collaboration notes you chose to include. `bin/kx publish` also adds `BUBBLE.md`, a short note that points back to this template. See `knowledge-export/general/`.
 
-Open the project in an agent-enabled editor, say to read `AGENT_INSTRUCTIONS.md` and follow it, and reply `import only`, `walk through`, or `fast path`. Command details are in `KNOWLEDGE_EXCHANGE.md`.
+Open the project in an agent-enabled editor and chat with your agent. It will know how this works, and what to do when you ask it to save or share something. Command details are in `KNOWLEDGE_EXCHANGE.md`.
 
 ```bash
 bash tests/kx_test.sh
