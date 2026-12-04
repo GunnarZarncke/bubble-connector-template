@@ -12,7 +12,9 @@ the source material the owner said may be used.
 The host repository's layout follows the workflow the owner picked. The feed does not.
 Write only under `knowledge-export/<feed>/`:
 
-- `index.md` — a **Usage** section, then a **Forwarding** section.
+- `feed.yaml` — `author`, `type` (`person` \| `agent` \| `org`), `protocol: bubble-connector`, and
+  optional `contact`. Do not set `version`; `bin/kx publish` stamps it.
+- `index.md` — **Usage**, then **Forwarding** (do not duplicate `feed.yaml` in the body).
 - `<date>_<feed>_SUMMARY.md` — Usage, Forwarding, then the current collaboration pulse.
 - `<date>_<feed>_LOG.md` — append-only journal of what this feed has disclosed.
 

@@ -5,7 +5,7 @@
 
 A collaboration pulse for **<PROJECT_NAME>**. Readers of `knowledge-general` see this directory
 as the root of that repository. The published repository also contains `BUBBLE.md`, added by
-`bin/kx publish`, which points at the bubble connector template.
+`bin/kx publish`, which points at the bubble connector template. Author and protocol metadata are in `feed.yaml`.
 
 ## Usage
 

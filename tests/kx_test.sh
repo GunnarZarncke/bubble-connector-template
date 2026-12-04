@@ -4,6 +4,7 @@ set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 KX=$ROOT/bin/kx
+export KX_VERSION=test-kx-version
 TMP=$(mktemp -d)
 KEEP=0
 REAL_GIT=$(command -v git)
@@ -25,6 +26,36 @@ fail() {
 
 ok() {
   echo "ok: $*"
+}
+
+write_feed_yaml() {
+  local dir=$1 author=${2:-Test Author}
+  cat >"$dir/feed.yaml" <<EOF
+author: ${author}
+contact:
+type: person
+protocol: bubble-connector
+version: unset
+EOF
+}
+
+write_export_index() {
+  local path=$1 body=${2:-}
+  cat >"$path" <<EOF
+## Usage
+Test feed.
+
+## Forwarding
+None.
+
+${body}
+EOF
+}
+
+seed_min_export() {
+  local dir=$1 body=${2:-}
+  write_feed_yaml "$dir"
+  write_export_index "$dir/index.md" "$body"
 }
 
 GH_BARE_ROOT=$TMP/ghbare
@@ -269,7 +300,7 @@ new_repo "$PUB"
 new_bare "$GENERAL_BARE"
 new_bare "$ALICE_BARE"
 mkdir -p "$PUB/knowledge-export/general" "$PUB/notes"
-echo "shareable" >"$PUB/knowledge-export/general/index.md"
+seed_min_export "$PUB/knowledge-export/general" "shareable"
 echo "private-root" >"$PUB/private.md"
 echo "private-note" >"$PUB/notes/secret-note.md"
 in_repo "$PUB" git add -A
@@ -286,6 +317,15 @@ PUB1=$(git -C "$PUB" rev-parse refs/kx/published/general)
 case "$(git -C "$PUB" show "${PUB1}:BUBBLE.md")" in
   *https://github.com/GunnarZarncke/bubble-connector-template*) ;;
   *) fail "publication note does not refer to the template" ;;
+esac
+PUB_FEED=$(git -C "$PUB" show "${PUB1}:feed.yaml")
+case "$PUB_FEED" in
+  *"protocol: bubble-connector"*) ;;
+  *) fail "published feed.yaml missing protocol" ;;
+esac
+case "$PUB_FEED" in
+  *"version: test-kx-version"*) ;;
+  *) fail "published feed.yaml missing version" ;;
 esac
 if git -C "$PUB" rev-parse "${PUB1}^" >/dev/null 2>&1; then
   fail "initial publication has a parent"
@@ -331,7 +371,7 @@ in_repo "$PUB" git commit -q -m "add secret that must not ship"
 SECRET_COMMIT=$(git -C "$PUB" rev-parse HEAD)
 SECRET_BLOB=$(blob_at "$PUB" "$SECRET_COMMIT" knowledge-export/general/secret.txt)
 in_repo "$PUB" git rm -q knowledge-export/general/secret.txt
-echo "revised" >"$PUB/knowledge-export/general/index.md"
+write_export_index "$PUB/knowledge-export/general/index.md" "revised"
 in_repo "$PUB" git add knowledge-export/general/index.md
 in_repo "$PUB" git commit -q -m "SUPER_PRIVATE_SUBJECT remove secret before publish"
 SOURCE2=$(git -C "$PUB" rev-parse HEAD)
@@ -357,7 +397,7 @@ esac
 ok "linear history and omitted intermediate secret"
 
 mkdir -p "$PUB/knowledge-export/alice"
-echo "shareable overlap" >"$PUB/knowledge-export/alice/index.md"
+seed_min_export "$PUB/knowledge-export/alice" "shareable overlap"
 echo "shareable overlap" >>"$PUB/knowledge-export/general/index.md"
 in_repo "$PUB" git add knowledge-export
 in_repo "$PUB" git commit -q -m "two feeds"
@@ -460,7 +500,13 @@ rm "$PUB/knowledge-export/general/extra.md"
 expect_fail "missing feed" "Missing export directory" in_repo "$PUB" "$KX" publish missing
 expect_fail "invalid feed" "Invalid feed" in_repo "$PUB" "$KX" publish 'foo bar'
 
+CHECKS_BARE=$TMP/checks.git
+new_bare "$CHECKS_BARE"
+in_repo "$PUB" git remote add kx-export-checks "$CHECKS_BARE"
 mkdir -p "$PUB/knowledge-export/checks"
+seed_min_export "$PUB/knowledge-export/checks"
+in_repo "$PUB" git add knowledge-export/checks
+in_repo "$PUB" git commit -q -m "add checks export"
 ln -s index.md "$PUB/knowledge-export/checks/link.md"
 in_repo "$PUB" git add knowledge-export/checks/link.md
 in_repo "$PUB" git commit -q -m "add symlink"
@@ -483,6 +529,15 @@ echo "mine" >"$PUB/knowledge-export/checks/BUBBLE.md"
 in_repo "$PUB" git add knowledge-export/checks/BUBBLE.md
 in_repo "$PUB" git commit -q -m "add reserved note"
 expect_fail "reserved bubble note" "BUBBLE.md" in_repo "$PUB" "$KX" publish checks
+
+NOMETA_BARE=$TMP/nometa.git
+new_bare "$NOMETA_BARE"
+mkdir -p "$PUB/knowledge-export/nometa"
+echo "body" >"$PUB/knowledge-export/nometa/index.md"
+in_repo "$PUB" git add knowledge-export/nometa
+in_repo "$PUB" git commit -q -m "export without metadata"
+in_repo "$PUB" git remote add kx-export-nometa "$NOMETA_BARE"
+expect_fail "missing feed metadata" "feed.yaml" in_repo "$PUB" "$KX" publish nometa
 ok "export validation"
 
 # --- import, refresh, readers ---
@@ -566,9 +621,9 @@ SRC=$TMP/src
 new_repo "$SRC"
 in_repo "$SRC" git remote add origin https://github.com/me/bubble.git
 mkdir -p "$SRC/knowledge-export/general" "$SRC/knowledge-export/replay" "$SRC/knowledge-export/foreign"
-echo "created" >"$SRC/knowledge-export/general/index.md"
-echo "replay" >"$SRC/knowledge-export/replay/index.md"
-echo "foreign" >"$SRC/knowledge-export/foreign/index.md"
+seed_min_export "$SRC/knowledge-export/general" "created"
+seed_min_export "$SRC/knowledge-export/replay" "replay"
+seed_min_export "$SRC/knowledge-export/foreign" "foreign"
 in_repo "$SRC" git add -A
 in_repo "$SRC" git commit -q -m "exports"
 CREATE_COUNT_BEFORE=$(grep -c "repo create me/knowledge-general" "$GH_LOG" || true)
@@ -615,7 +670,7 @@ ORG=$TMP/org
 new_repo "$ORG"
 in_repo "$ORG" git remote add origin https://github.com/acmeorg/bubble.git
 mkdir -p "$ORG/knowledge-export/general"
-echo "org" >"$ORG/knowledge-export/general/index.md"
+seed_min_export "$ORG/knowledge-export/general" "org"
 in_repo "$ORG" git add -A
 in_repo "$ORG" git commit -q -m "org export"
 run_ok "org create" in_repo "$ORG" env PATH="$TMP/bin:$PATH" "$KX" create general carol

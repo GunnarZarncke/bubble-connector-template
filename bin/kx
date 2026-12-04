@@ -9,6 +9,8 @@ export GIT_TERMINAL_PROMPT=0
 
 ZERO_OID="0000000000000000000000000000000000000000"
 BUBBLE_NOTE="BUBBLE.md"
+FEED_META="feed.yaml"
+PROTOCOL_ID="bubble-connector"
 TEMPLATE_URL="https://github.com/GunnarZarncke/bubble-connector-template"
 
 die() {
@@ -242,17 +244,101 @@ ${TEMPLATE_URL}
 EOF
 }
 
+# Git describe or commit of the repository that contains bin/kx (not the host project).
+kx_version() {
+  local script_dir repo git_dir
+  if [[ -n "${KX_VERSION:-}" ]]; then
+    printf '%s\n' "$KX_VERSION"
+    return 0
+  fi
+  script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+  repo=$script_dir
+  while [[ "$repo" != "/" ]]; do
+    if git_dir=$(git -C "$repo" rev-parse --git-dir 2>/dev/null); then
+      if [[ "$git_dir" != /* ]]; then
+        git_dir="$repo/$git_dir"
+      fi
+      if [[ -f "$git_dir/HEAD" ]]; then
+        local v
+        v=$(git -C "$repo" describe --tags --always --dirty 2>/dev/null) \
+          || v=$(git -C "$repo" rev-parse HEAD 2>/dev/null) \
+          || v=""
+        if [[ -n "$v" ]]; then
+          printf '%s\n' "$v"
+          return 0
+        fi
+      fi
+    fi
+    repo=$(dirname "$repo")
+  done
+  printf 'unspecified\n'
+}
+
+feed_meta_scalar() {
+  local key=$1
+  awk -v k="$key" '
+    $0 ~ "^[[:space:]]*" k "[[:space:]]*:" {
+      sub(/^[[:space:]]*[^:]*:[[:space:]]*/, "")
+      sub(/[[:space:]]+#.*/, "")
+      gsub(/^"|"$/, "")
+      print
+      exit
+    }
+  '
+}
+
+validate_feed_meta_blob() {
+  local sha=$1
+  local body author ftype protocol
+  body=$(git cat-file blob "$sha" 2>/dev/null) || die "Could not read ${FEED_META}."
+  author=$(printf '%s\n' "$body" | feed_meta_scalar author)
+  ftype=$(printf '%s\n' "$body" | feed_meta_scalar type)
+  protocol=$(printf '%s\n' "$body" | feed_meta_scalar protocol)
+  [[ -n "$author" ]] || die "${FEED_META} needs author (a person or organization name)."
+  case "$ftype" in
+    person|agent|org) ;;
+    *)
+      die "${FEED_META} type must be person, agent, or org."
+      ;;
+  esac
+  [[ "$protocol" == "$PROTOCOL_ID" ]] || die "${FEED_META} protocol must be ${PROTOCOL_ID}."
+}
+
+validate_feed_metadata() {
+  local tree=$1 sha
+  if ! git ls-tree --name-only "$tree" | grep -qx "$FEED_META"; then
+    die "Export is missing ${FEED_META}. Add feed metadata before publishing."
+  fi
+  sha=$(git rev-parse "${tree}:${FEED_META}")
+  validate_feed_meta_blob "$sha"
+}
+
+published_feed_yaml() {
+  local source_sha=$1 version=$2
+  git cat-file blob "$source_sha" | awk -v ver="$version" '
+    /^[[:space:]]*version:[[:space:]]*/ { next }
+    { print }
+    END { printf "version: %s\n", ver }
+  '
+}
+
 # The publication tree is the export directory plus BUBBLE.md.
 # The note is written here so every exported repository points at the template.
+# feed.yaml gains a version line for the bubble connector build used at publish time.
 publication_tree() {
-  local source_tree=$1 index blob tree
+  local source_tree=$1 index blob tree feed_sha meta_blob version
   if git ls-tree --name-only "$source_tree" | grep -qx "$BUBBLE_NOTE"; then
     die "Export contains ${BUBBLE_NOTE}. Leave that name out; publish adds the bubble connector note."
   fi
+  validate_feed_metadata "$source_tree"
   index=$(mktemp)
   blob=$(bubble_note | git hash-object -w --stdin) || { rm -f "$index"; exit 1; }
+  feed_sha=$(git rev-parse "${source_tree}:${FEED_META}")
+  version=$(kx_version)
+  meta_blob=$(published_feed_yaml "$feed_sha" "$version" | git hash-object -w --stdin) || { rm -f "$index"; exit 1; }
   GIT_INDEX_FILE=$index git read-tree "$source_tree" || { rm -f "$index"; exit 1; }
   GIT_INDEX_FILE=$index git update-index --add --cacheinfo "100644,${blob},${BUBBLE_NOTE}" || { rm -f "$index"; exit 1; }
+  GIT_INDEX_FILE=$index git update-index --add --cacheinfo "100644,${meta_blob},${FEED_META}" || { rm -f "$index"; exit 1; }
   tree=$(GIT_INDEX_FILE=$index git write-tree) || { rm -f "$index"; exit 1; }
   rm -f "$index"
   printf '%s\n' "$tree"

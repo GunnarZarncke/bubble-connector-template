@@ -23,9 +23,9 @@ and the prompts across:
    whole project. Do not open a pull request back here once it holds private notes.
 4. **Custom.** Use the workflow you already have, and tell the agent what it is.
 
-The published feed does not depend on that choice. Every export repository has a **Usage**
-section and a **Forwarding** section, then the collaboration notes the owner chose. The example
-is `knowledge-export/general/`.
+The published feed does not depend on that choice. Every export repository has `feed.yaml`,
+then **Usage** and **Forwarding** in `index.md`, then the collaboration notes the owner chose.
+Do not duplicate feed metadata in `index.md`. The example is `knowledge-export/general/`.
 
 ### Placeholders, if you are working inside this template
 
@@ -202,7 +202,7 @@ one change, change that item and record the rest as defaults.
 - [ ] The integration workflow is recorded.
 - [ ] Fork decisions are answered before an agent publishes.
 - [ ] Example feed content is replaced or removed before `bin/kx publish`.
-- [ ] Every export has a Usage section and a Forwarding section.
+- [ ] Every export has `feed.yaml`, Usage, and Forwarding (metadata only in `feed.yaml`).
 - [ ] The export directory does not contain `BUBBLE.md`. Publish adds that note.
 - [ ] No phone numbers in any file that will be published.
 - [ ] No secrets (`.env`, credentials).
@@ -249,7 +249,9 @@ below.
 
 How the host repository is arranged is the owner's workflow. The published feed is not.
 `bin/kx publish` sends the committed tree of `knowledge-export/<feed>/`, and readers see that
-tree as the root of `knowledge-<feed>`. Every such tree includes these two sections first:
+tree as the root of `knowledge-<feed>`. Every such tree includes `feed.yaml` (author, type,
+optional contact, protocol; `version` stamped on publish) and, in `index.md`, these sections
+first:
 
 ```text
 ## Usage
@@ -259,6 +261,10 @@ that was only linked.
 ## Forwarding
 None, All, Chatham House, or Other. See Choices.
 ```
+
+Do not copy those metadata fields into `index.md`. The metadata file is `feed.yaml` (not
+`feed.yml`) with keys `author`, optional `contact`, `type`, `protocol`, and `version` (use
+`unset` locally; `bin/kx publish` replaces `version` on the publication).
 
 After those, the sections the owner selected (what the project is, working on, blockers, and
 the rest). A dated `*_LOG.md` records each disclosure and is not rewritten after publication.
@@ -523,7 +529,7 @@ one they mean, with the four-part choice format.
 When they do ask to publish:
 
 1. If Fork decisions are still unanswered, ask first. Stop if they do not answer.
-2. Edit only `knowledge-export/<feed>/`. Keep the Usage section and the Forwarding section,
+2. Edit only `knowledge-export/<feed>/`. Keep `feed.yaml`, Usage, and Forwarding,
    then the sections they selected.
 3. Commit that change in the host repository only after they agree, using their workflow.
 4. Run `bin/kx publish <feed> --message "<what this disclosure changes, in the reader's terms>"`.

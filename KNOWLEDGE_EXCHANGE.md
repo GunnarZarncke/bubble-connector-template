@@ -21,7 +21,9 @@ The host repository is whatever project you already have. Copy `bin/kx` into it,
 
 1. Configure `git config user.name` and `user.email` in the host repository.
 2. For GitHub provisioning, install the GitHub CLI and run `gh auth login`.
-3. Put one audience in `knowledge-export/<feed>/`. Every feed starts with a Usage section and a Forwarding section. Replace the example `general` feed before the first real publication.
+3. Put one audience in `knowledge-export/<feed>/`. Every feed starts with `feed.yaml`, then
+   **Usage** and **Forwarding** in `index.md`. Replace the example `general` feed before the first
+   real publication.
 4. Answer the questions in `AGENT_INSTRUCTIONS.md` and record them before an agent publishes.
 
 ## Export layout
@@ -29,15 +31,37 @@ The host repository is whatever project you already have. Copy `bin/kx` into it,
 This is the same for every published feed, whichever way the host repository was set up. `kx publish` makes the feed directory the root of `knowledge-<feed>`:
 
 ```text
-## Usage
-Who it is for, summary before log, links, and how to ask for access.
-
-## Forwarding
-None, All, Chatham House, or Other.
-
-## …selected sections…
-What the project is, working on, blockers, and the rest of the owner's selection.
+feed.yaml          metadata (see below)
+index.md
+  ## Usage         who it is for, summary before log, how to ask for further access
+  ## Forwarding    None, All, Chatham House, or Other
+  ## …selected sections…
 ```
+
+### `feed.yaml`
+
+The metadata file is named **`feed.yaml`** (not `feed.yml`). One file per export directory.
+**Usage** and **Forwarding** stay in `index.md` and in each `*_SUMMARY.md`; do not put them in
+`feed.yaml`, and do not copy `feed.yaml` keys into `index.md`.
+
+```yaml
+author: "<person or organization name>"
+contact:          # optional — email, URL, or short note; null/empty if none
+type: person      # person | agent | org
+protocol: bubble-connector
+version: unset    # replaced on each kx publish with the connector git tag or commit
+```
+
+| Field | Required | Meaning |
+|-------|----------|---------|
+| `author` | yes | Person or organization name |
+| `type` | yes | `person`, `agent`, or `org` |
+| `protocol` | yes | Must be `bubble-connector` |
+| `contact` | no | How to reach the author; leave empty if none |
+| `version` | no in private repo | `unset` until publish; readers see the real tag or hash |
+
+Override the published version string with environment variable `KX_VERSION` when needed (for
+example when `bin/kx` was copied without its git history).
 
 A dated log records each disclosure and is not rewritten after publication.
 

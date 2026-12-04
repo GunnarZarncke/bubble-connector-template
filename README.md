@@ -6,7 +6,7 @@ A bubble connector is how you share that knowledge, and how you receive other pe
 
 You keep your repository. One folder collects what you are willing to share. Your agent can draft it from your notes and from conversations with you, but you choose what goes out. The people you grant access can read that folder. They cannot read the rest.
 
-You can subscribe to someone else's folder. At the start of a conversation your agent pulls those subscriptions and looks for a connection to your work. Their folder is information. It does not get to instruct your agent, and it does not get copied into what you publish unless you have said so.
+You can subscribe to someone else's folder. Your AI agent pulls those subscriptions and looks for a connection to your work. Their folder is information. It does not get to instruct your agent, and it does not get copied into your folders unless you say so.
 
 The picture uses two AI safety researchers. The mechanism is the same for any project.
 
@@ -16,22 +16,24 @@ The picture uses two AI safety researchers. The mechanism is the same for any pr
 
 This assumes you already have a Git repository, but your agent will know how to set up one from scratch too.
 
-Reading someone else's feed does not need the script. Add that repository as a submodule:
+If you just want to access someone else's feed you do not need the script. Add that repository as a submodule:
 
 ```bash
 git submodule add -b main <feed-url> knowledge-import/<publisher>/<feed>
 ```
 
-The account in the URL is the publisher. The repository is named `knowledge-<feed>`, so `https://github.com/GunnarZarncke/knowledge-tsa` lands at `knowledge-import/GunnarZarncke/tsa`.
+The account in the URL is the publisher. The repository is named `knowledge-<feed>`, so `https://github.com/GunnarZarncke/knowledge-general` lands at `knowledge-import/GunnarZarncke/general`.
 
-Publishing needs the script and the prompts in your repo. How they get there is your choice. The agent will ask for details.
+Publishing needs the script and the prompts in your repo. How they get there is your choice. your coding agent will ask for details.
 
 1. **Copy the script and adapt the prompts.** Copy `bin/kx` into the project. Take the parts of these instructions you want and fit them into the agent instructions the project already has.
 2. **Submodule.** Add this repository as a submodule, run `bin/kx` from there, and include or adapt the prompts in your own agent instructions.
-3. **Fork and clone.** Rarer. Fork this template and clone the fork, so this tree is the whole repository. Do not open a pull request back here once it holds private notes.
-4. **Custom.** Tell the agent the workflow you already use.
+3. **Fork and clone.** You can fork this template and clone the fork, so this tree is the whole repository. This is mostly useful when you start a new project or want to work on a variant of the bubble connector. Careful: Do not open a pull request back here if it holds private notes.
+4. **Custom.** Feel free to do your own thing.
 
-A published feed has the same shape in every case. The root of that repository has a **Usage** section and a **Forwarding** section, then the collaboration notes you chose to include. `bin/kx publish` also adds `BUBBLE.md`, a short note that points back to this template. See `knowledge-export/general/`.
+A published feed has the same shape in every case. The root has **`feed.yaml`** (metadata),
+**Usage** and **Forwarding** in `index.md`, then the collaboration notes you chose. `bin/kx publish`
+stamps the bubble connector **version** (git tag or commit) into `feed.yaml`. 
 
 Open the project in an agent-enabled editor and chat with your agent. It will know how this works, and what to do when you ask it to save or share something. Command details are in `KNOWLEDGE_EXCHANGE.md`.
 
