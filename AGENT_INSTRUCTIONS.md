@@ -351,12 +351,6 @@ repository root uses them, and so does each feed.
 - **In a feed**, each `kx publish` discloses one pair. Draft in that pair. After the publish,
   leave it as it is and open a new pair for the next publication.
 
-Also:
-
-- Status markers: `[decided]`, `[concluded]`, `[assumed]`, `[superseded]`, `OUTDATED: <reason>`.
-  Take `[assumed]` seriously.
-- Lines starting with `C:` are the human's comments. Treat them as authoritative corrections.
-- Refer to a LOG entry by its title, not a line number.
 
 Feed readers see the published pairs. The root journal stays private unless someone copies it
 into an export.
