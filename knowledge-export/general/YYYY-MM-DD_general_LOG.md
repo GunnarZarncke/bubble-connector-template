@@ -1,8 +1,8 @@
-> **TEMPLATE FILE** — example only. Rename `YYYY-MM-DD` to the feed's creation date (YY-MM-DD).
+> **TEMPLATE FILE** — example only. Rename `YYYY-MM-DD` to the day you **open this publication pair** (use `YY-MM-DD` in entries; `YYYY-MM-DD` in filenames sorts cleanly).
 
 # general — LOG
 
-*Append-only journal of what this feed has disclosed. Add new entries at the bottom.*
+*Journal for one publication pair. Append at the bottom while drafting. After `kx publish`, freeze this file and start a new dated pair.*
 
 ---
 

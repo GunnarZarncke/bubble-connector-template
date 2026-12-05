@@ -63,7 +63,7 @@ version: unset    # replaced on each kx publish with the connector git tag or co
 Override the published version string with environment variable `KX_VERSION` when needed (for
 example when `bin/kx` was copied without its git history).
 
-A dated log records each disclosure and is not rewritten after publication.
+Each publication uses one matched dated `*_LOG.md` + `*_SUMMARY.md` pair. Append to the open LOG and refresh that SUMMARY while drafting; after `kx publish`, do not edit that pair. See **Publication pairs** in each feed's `index.md`.
 
 `kx publish` adds `BUBBLE.md` at the root of that repository. The file points at the bubble connector template. Do not put a file of that name in the export directory.
 

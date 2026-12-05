@@ -320,8 +320,12 @@ Do not copy those metadata fields into `index.md`. The metadata file is `feed.ya
 `feed.yml`) with keys `author`, optional `contact`, `type`, `protocol`, and `version` (use
 `unset` locally; `bin/kx publish` replaces `version` on the publication).
 
-After those, the sections the owner selected (what the project is, working on, blockers, and
-the rest). A dated `*_LOG.md` records each disclosure and is not rewritten after publication.
+After those, document **Publication pairs (LOG + SUMMARY)** in `index.md` (see the example feed).
+
+Each `kx publish` discloses one matched pair: `YYYY-MM-DD_<feed>_LOG.md` + `YYYY-MM-DD_<feed>_SUMMARY.md`.
+While drafting, append only to that pair's LOG and rewrite that SUMMARY (`Last updated:` near the top).
+After a successful publish, **freeze** the pair and open a new date prefix for the next publication.
+Earlier pairs are not edited; the publication repository keeps them as frozen editions.
 The example is `knowledge-export/general/`.
 
 `bin/kx publish` adds `BUBBLE.md` to the published repository. It is a short note that points
@@ -346,6 +350,11 @@ These rules apply to the private journal at the repository root and to files ins
   `OUTDATED: <reason>`. Take `[assumed]` seriously.
 - Lines starting with `C:` are comments from the human. Treat them as authoritative corrections.
 - When pointing at a long file, reference the entry's title, not a line number.
+
+**Inside an export feed (`knowledge-export/<feed>/`):** one **publication pair** per `kx publish`.
+Filename date = day the pair was **opened**. Draft in the open pair only; after publish, freeze it
+and start a new prefix. Do not add orphan LOG-only files or rewrite a frozen SUMMARY in place.
+The filename date is not `Last updated:` — staleness belongs in the SUMMARY body ([EpistemicMemory](https://github.com/FlorianDietz/EpistemicMemory) lineage).
 
 An export feed's LOG and SUMMARY are what readers of that feed will see once it is published.
 The root journal is private unless someone copies it into an export.
@@ -582,8 +591,9 @@ one they mean, with the four-part choice format.
 When they do ask to publish:
 
 1. If Fork decisions are still unanswered, ask first. Stop if they do not answer.
-2. Edit only `knowledge-export/<feed>/`. Keep `feed.yaml`, Usage, and Forwarding,
-   then the sections they selected.
+2. Edit only `knowledge-export/<feed>/`. Keep `feed.yaml`, Usage, Forwarding, and **Publication pairs**
+   in `index.md`; draft in the open `YYYY-MM-DD_<feed>_LOG.md` + `*_SUMMARY.md` pair; section content
+   in that SUMMARY (and optional `index.md` pointers), per the owner's selected categories.
 3. Commit that change in the host repository only after they agree, using their workflow.
 4. Run `bin/kx publish <feed> --message "<what this disclosure changes, in the reader's terms>"`.
    Do not put the private commit subject in that message.
