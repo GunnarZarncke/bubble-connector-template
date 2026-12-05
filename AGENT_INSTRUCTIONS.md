@@ -340,24 +340,26 @@ disclose. Read an import only when the question needs that external source.
 
 ## The LOG/SUMMARY convention
 
-These rules apply to the private journal at the repository root and to files inside a feed:
+Notes come in pairs: a LOG and a SUMMARY with the same date prefix. The private journal at the
+repository root uses them, and so does each feed.
 
-- A **LOG** is an **append-only chronological journal**: dated entries separated by `---`, each
-  starting `<date> — *distinctive title*`. **Later entries supersede earlier ones.** Do not
-  retro-edit earlier entries.
-- A **SUMMARY** is the condensed *current* state. **Read the SUMMARY before the LOG.**
-- **Epistemic-status markers** matter: `[decided]`, `[concluded]`, `[assumed]`, `[superseded]`,
-  `OUTDATED: <reason>`. Take `[assumed]` seriously.
-- Lines starting with `C:` are comments from the human. Treat them as authoritative corrections.
-- When pointing at a long file, reference the entry's title, not a line number.
+- A **LOG** is append-only. Dated entries are separated by `---`, each starting
+  `<date> — *distinctive title*`. Later entries supersede earlier ones. Never edit an earlier entry.
+- A **SUMMARY** is the current state. Rewrite it when things change and keep a `Last updated:`
+  line near the top. Read it before the LOG.
+- The **filename date** is the day the pair was opened. It does not change when the files do.
+- **In a feed**, each `kx publish` discloses one pair. Draft in that pair. After the publish,
+  leave it as it is and open a new pair for the next publication.
 
-**Inside an export feed (`knowledge-export/<feed>/`):** one **publication pair** per `kx publish`.
-Filename date = day the pair was **opened**. Draft in the open pair only; after publish, freeze it
-and start a new prefix. Do not add orphan LOG-only files or rewrite a frozen SUMMARY in place.
-The filename date is not `Last updated:` — staleness belongs in the SUMMARY body ([EpistemicMemory](https://github.com/FlorianDietz/EpistemicMemory) lineage).
+Also:
 
-An export feed's LOG and SUMMARY are what readers of that feed will see once it is published.
-The root journal is private unless someone copies it into an export.
+- Status markers: `[decided]`, `[concluded]`, `[assumed]`, `[superseded]`, `OUTDATED: <reason>`.
+  Take `[assumed]` seriously.
+- Lines starting with `C:` are the human's comments. Treat them as authoritative corrections.
+- Refer to a LOG entry by its title, not a line number.
+
+Feed readers see the published pairs. The root journal stays private unless someone copies it
+into an export.
 
 ## Truth status of the content
 
