@@ -36,13 +36,13 @@ index.md
   ## Usage         who it is for, summary before log, how to ask for further access
   ## Forwarding    None, All, Chatham House, or Other
   ## …selected sections…
+YYYY-MM-DD_<feed>_SUMMARY.md
+  one-line link to index.md#usage, then pulse sections (no duplicated Usage/Forwarding)
 ```
 
 ### `feed.yaml`
 
 The metadata file is named **`feed.yaml`** (not `feed.yml`). One file per export directory.
-**Usage** and **Forwarding** stay in `index.md` and in each `*_SUMMARY.md`; do not put them in
-`feed.yaml`, and do not copy `feed.yaml` keys into `index.md`.
 
 ```yaml
 author: "<person or organization name>"

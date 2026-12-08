@@ -350,6 +350,8 @@ repository root uses them, and so does each feed.
 - The **filename date** is the day the pair was opened. It does not change when the files do.
 - **In a feed**, each `kx publish` discloses one pair. Draft in that pair. After the publish,
   leave it as it is and open a new pair for the next publication.
+- **In a feed SUMMARY**, Usage and Forwarding stay in `index.md` only. Put a one-line link to
+  `index.md` (for example `index.md#usage`); do not duplicate those sections.
 
 
 Feed readers see the published pairs. The root journal stays private unless someone copies it
@@ -588,8 +590,8 @@ When they do ask to publish:
 
 1. If Fork decisions are still unanswered, ask first. Stop if they do not answer.
 2. Edit only `knowledge-export/<feed>/`. Keep `feed.yaml`, Usage, Forwarding, and **Publication pairs**
-   in `index.md`; draft in the open `YYYY-MM-DD_<feed>_LOG.md` + `*_SUMMARY.md` pair; section content
-   in that SUMMARY (and optional `index.md` pointers), per the owner's selected categories.
+   in `index.md`; draft in the open `YYYY-MM-DD_<feed>_LOG.md` + `*_SUMMARY.md` pair (SUMMARY links to
+   Usage/Forwarding in `index.md`; pulse sections only in the body), per the owner's selected categories.
 3. Commit that change in the host repository only after they agree, using their workflow.
 4. Run `bin/kx publish <feed> --message "<what this disclosure changes, in the reader's terms>"`.
    Do not put the private commit subject in that message.

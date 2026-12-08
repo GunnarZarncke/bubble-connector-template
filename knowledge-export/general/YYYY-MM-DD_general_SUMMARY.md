@@ -8,15 +8,7 @@ Collaboration pulse for **<PROJECT_NAME>**. Audience and sections are undecided.
 sections the owner selected. Leave the others out. Rewrite this file as the rollup for **this**
 publication only; after `kx publish`, do not edit — open a new dated SUMMARY for the next pulse.
 
-## Usage
-
-Read this summary before the log. The feed is a curated extract for collaborators. It links to
-sources and can say how to ask for access. It does not contain the host repository or a database.
-
-## Forwarding
-
-**None.** Imported material stays in the private repository. Do not name imported sources here,
-and do not repeat their points.
+**Usage and forwarding:** see [index.md](index.md#usage).
 
 ## What the project is
 

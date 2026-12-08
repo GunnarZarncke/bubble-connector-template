@@ -30,7 +30,7 @@ Each `kx publish` discloses one matched pair: `YYYY-MM-DD_<feed>_LOG.md` + `YYYY
 
 | Phase | What you do |
 |-------|-------------|
-| **Drafting** | Work in the **open** pair only. Append LOG entries at the bottom (`---` between entries). Rewrite that SUMMARY as the rollup for **this** publication; keep **`Last updated:`** near the top. |
+| **Drafting** | Work in the **open** pair only. Append LOG entries at the bottom (`---` between entries). Rewrite that SUMMARY as the rollup for **this** publication; keep **`Last updated:`** near the top. Link to Usage/Forwarding here; do not copy those sections into SUMMARY. |
 | **Publish** | Commit the export tree, then `bin/kx publish <feed> --message "…"`. |
 | **After publish** | **Do not edit** that pair. Open a **new** date prefix for the next publication. |
 

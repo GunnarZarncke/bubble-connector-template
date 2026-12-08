@@ -1,4 +1,4 @@
-# Identity metadata only. Usage and Forwarding stay in index.md and *_SUMMARY.md.
+# Identity metadata only. Usage and Forwarding stay in index.md; *_SUMMARY.md links there.
 author: "<OWNER>"
 contact:
 type: person

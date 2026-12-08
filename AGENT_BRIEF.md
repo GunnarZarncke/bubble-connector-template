@@ -15,7 +15,7 @@ Write only under `knowledge-export/<feed>/`:
 - `feed.yaml` — `author`, `type` (`person` \| `agent` \| `org`), `protocol: bubble-connector`, and
   optional `contact`. Do not set `version`; `bin/kx publish` stamps it.
 - `index.md` — **Usage**, then **Forwarding** (do not duplicate `feed.yaml` in the body).
-- `<date>_<feed>_SUMMARY.md` — Usage, Forwarding, then the current collaboration pulse.
+- `<date>_<feed>_SUMMARY.md` — one-line link to Usage/Forwarding in `index.md`, then the collaboration pulse.
 - `<date>_<feed>_LOG.md` — append-only journal of what this feed has disclosed.
 
 Use only the sections the owner selected. The usual set is: what the project is, working on,
