@@ -32,14 +32,16 @@ packaged e.g. in [andrej-karpathy-skills](https://github.com/jason-wjs/andrej-ka
      Write the block in the same turn you receive the answer, and tell them this filename.
      If they switch path, replace the old Path line in that same turn.
      A fast-path confirmation records the publishing defaults in one pass.
-     An import-only answer records the feed and when to refresh, and nothing else, until
-     they later pick walk through or fast path.
+     An import-only answer records the feed, when to refresh, and epistemic integration,
+     and not the publishing choices, until they later pick walk through or fast path.
 
      Shape to fill in:
      - Path: Import only, Walk through, or Fast path
      - Feed: the URL, for an import
      - Refresh: start of a conversation, when you update this project,
        only when they ask, or the moment they named
+     - Epistemic integration: Keep separate, Draft, I maintain it, or Other
+       Draft is the default. Draft follows Draft rules in AGENT_INSTRUCTIONS.md.
      - Instructions changed: their answer, or "no changes"
        `bin/kx import` and `bin/kx refresh` commit locally and do not push.
      - Publishing, if they chose it:
