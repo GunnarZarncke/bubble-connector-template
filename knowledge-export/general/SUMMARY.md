@@ -2,11 +2,12 @@
 
 # general — SUMMARY
 
-**Last updated:** YYYY-MM-DD (draft — replace when this publication pair changes).
+**Last updated:** YYYY-MM-DD (draft; change this line whenever the file changes).
 
 Collaboration pulse for **<PROJECT_NAME>**. Audience and sections are undecided. Fill only the
-sections the owner selected. Leave the others out. Rewrite this file as the rollup for **this**
-publication only; after `kx publish`, do not edit — open a new dated SUMMARY for the next pulse.
+sections the owner selected. Leave the others out. This file always shows the current state:
+rewrite it in place when something changes, so a new reader needs no older file. What changed
+between publications goes into [CHANGELOG.md](CHANGELOG.md); git history keeps every edition.
 
 **Usage and forwarding:** see [index.md](index.md#usage).
 

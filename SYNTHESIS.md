@@ -45,7 +45,7 @@ Example feed shipped with the template. Replace it before the first publication.
      Keep separate: leave this empty unless the owner asks to store one named note.
      Draft: a relation or a live difference goes here, headed [assumed] until the owner
      accepts it. Mark a difference [unresolved], quote the load-bearing passage from the
-     import's LOG, and leave it open. I maintain it: update this section as the feed changes. -->
+     import, and leave it open. I maintain it: update this section as the feed changes. -->
 
 *(No connections written yet.)*
 

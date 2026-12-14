@@ -33,11 +33,12 @@ This is the same for every published feed, whichever way the host repository was
 ```text
 feed.yaml          metadata (see below)
 index.md
-  ## Usage         who it is for, summary before log, how to ask for further access
+  ## Usage         who it is for, read SUMMARY.md first, how to ask for further access
   ## Forwarding    None, All, Chatham House, or Other
   ## …selected sections…
-YYYY-MM-DD_<feed>_SUMMARY.md
-  one-line link to index.md#usage, then pulse sections (no duplicated Usage/Forwarding)
+SUMMARY.md
+  current state: one-line link to index.md#usage, then pulse sections (no duplicated Usage/Forwarding)
+CHANGELOG.md       optional, append-only: what the owner wants readers to notice (a selection)
 ```
 
 ### `feed.yaml`
@@ -63,7 +64,7 @@ version: unset    # replaced on each kx publish with the connector git tag or co
 Override the published version string with environment variable `KX_VERSION` when needed (for
 example when `bin/kx` was copied without its git history).
 
-Each publication uses one matched dated `*_LOG.md` + `*_SUMMARY.md` pair. Append to the open LOG and refresh that SUMMARY while drafting; after `kx publish`, do not edit that pair. See **Publication pairs** in each feed's `index.md`.
+`SUMMARY.md` always holds the current state and is rewritten in place, so a new reader starts there and needs no older file. `CHANGELOG.md`, if the feed keeps one, gets an entry at the bottom when there is something readers should notice; a publication without an entry means nothing. Git history keeps every published edition; readers diff two editions to see exactly what changed. A long SUMMARY may be split into several files by topic; splitting by audience does not work, because every reader of a feed sees every file in it. Feeds that already published dated LOG + SUMMARY pairs can leave them in place as earlier editions and continue with this layout.
 
 `kx publish` adds `BUBBLE.md` at the root of that repository. The file points at the bubble connector template. Do not put a file of that name in the export directory.
 
