@@ -50,7 +50,7 @@ author: "<person or organization name>"
 contact:          # optional — email, URL, or short note; null/empty if none
 type: person      # person | agent | org
 protocol: bubble-connector
-version: unset    # replaced on each kx publish with the connector git tag or commit
+version: unset    # replaced on each kx publish with the connector version
 ```
 
 | Field | Required | Meaning |
@@ -61,8 +61,11 @@ version: unset    # replaced on each kx publish with the connector git tag or co
 | `contact` | no | How to reach the author; leave empty if none |
 | `version` | no in private repo | `unset` until publish; readers see the real tag or hash |
 
-Override the published version string with environment variable `KX_VERSION` when needed (for
-example when `bin/kx` was copied without its git history).
+The published version always describes the connector, never the host project. In a submodule
+checkout of this template it is `git describe` of the template. Otherwise (a copied `bin/kx`, or a
+clone or fork used as the working repository) it is the `KX_RELEASE_VERSION` set in the script at release time, or, if that is empty,
+`git-blob:<hash>` of the script itself (for an unmodified copy, `git log --find-object=<hash>` in the
+template finds the commit it came from). Override it with environment variable `KX_VERSION` when needed.
 
 `SUMMARY.md` always holds the current state and is rewritten in place, so a new reader starts there and needs no older file. `CHANGELOG.md`, if the feed keeps one, gets an entry at the bottom when there is something readers should notice; a publication without an entry means nothing. Git history keeps every published edition; readers diff two editions to see exactly what changed. A long SUMMARY may be split into several files by topic; splitting by audience does not work, because every reader of a feed sees every file in it. Feeds that already published dated LOG + SUMMARY pairs can leave them in place as earlier editions and continue with this layout.
 

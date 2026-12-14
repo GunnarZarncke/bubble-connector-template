@@ -1,6 +1,6 @@
 # Bubble Connector
 
-You have a body of work. Notes, drafts, code, half-finished arguments. Most of it is useful only to you, and some of it should stay that way. Other people have the same kind of pile. Everybody would benefit if your knowledge and their knowledge from your piles could be exchanged more efficiently than both sides reading posts and papers that maybe never come. But the part worth exchanging is not the your whole pile. It is the small piece that connects you with other people's work the bit that helps someone stuck or receptive to your work: an idea, a blocker, a result that failed, something you noticed in a conversation, or an opportunity for collaboration.
+You have a body of work. Notes, drafts, code, half-finished arguments. Most of it is useful only to you, and some of it should stay that way. Other people have the same kind of pile. Everybody would benefit if your knowledge and their knowledge from your piles could be exchanged more efficiently than both sides reading posts and papers that maybe never come. But the part worth exchanging is not your whole pile. It is the small piece that connects you with other people's work, the bit that could help someone who is stuck or who is receptive to your work: an idea, a blocker, a result that failed, something you noticed in a conversation, or an opportunity for collaboration.
 
 A bubble connector is how you share that knowledge, and how you receive other people's digests.
 
@@ -33,7 +33,7 @@ Publishing needs the script and the prompts in your repo. How they get there is 
 
 A published feed has the same shape in every case. The root has **`feed.yaml`** (metadata),
 **Usage** and **Forwarding** in `index.md`, then the collaboration notes you chose. `bin/kx publish`
-stamps the bubble connector **version** (git tag or commit) into `feed.yaml`. 
+stamps the bubble connector **version** (release tag, or the script's git blob hash) into `feed.yaml`. 
 
 Open the project in an agent-enabled editor and chat with your agent. It will know how this works, and what to do when you ask it to save or share something. Command details are in `KNOWLEDGE_EXCHANGE.md`.
 
