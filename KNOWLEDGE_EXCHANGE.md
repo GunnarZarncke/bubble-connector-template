@@ -49,7 +49,7 @@ author: "<person or organization name>"
 contact:          # optional — email, URL, or short note; null/empty if none
 type: person      # person | agent | org
 protocol: bubble-connector
-version: unset    # replaced on each kx publish with the connector git tag or commit
+version: unset    # replaced on each kx publish with the connector version
 ```
 
 | Field | Required | Meaning |
@@ -60,8 +60,11 @@ version: unset    # replaced on each kx publish with the connector git tag or co
 | `contact` | no | How to reach the author; leave empty if none |
 | `version` | no in private repo | `unset` until publish; readers see the real tag or hash |
 
-Override the published version string with environment variable `KX_VERSION` when needed (for
-example when `bin/kx` was copied without its git history).
+The published version always describes the connector, never the host project. In a submodule
+checkout of this template it is `git describe` of the template. Otherwise (a copied `bin/kx`, or a
+clone or fork used as the working repository) it is the `KX_RELEASE_VERSION` set in the script at release time, or, if that is empty,
+`git-blob:<hash>` of the script itself (for an unmodified copy, `git log --find-object=<hash>` in the
+template finds the commit it came from). Override it with environment variable `KX_VERSION` when needed.
 
 Each publication uses one matched dated `*_LOG.md` + `*_SUMMARY.md` pair. Append to the open LOG and refresh that SUMMARY while drafting; after `kx publish`, do not edit that pair. See **Publication pairs** in each feed's `index.md`.
 

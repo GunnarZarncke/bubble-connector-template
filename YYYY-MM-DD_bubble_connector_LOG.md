@@ -9,5 +9,5 @@
 
 YYYY-MM-DD — *knowledge base initialized*
 
-[decided] Created this Bubble Connector instance from the template. Owner: <OWNER>.
+Created this Bubble Connector instance from the template. Owner: <OWNER>.
 Publication feeds and imports are separate from this private journal.
