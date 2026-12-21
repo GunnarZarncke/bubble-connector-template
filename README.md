@@ -15,6 +15,8 @@ Only people to who you give access can read this feed, unless you decide to make
 
 The powerful idea is that AI agents can constantly check feeds of everyone you subscribed to and find connections or useful insights for your own work. This works as read only and nothing is written to your own repo. When we describe all this we have AI safety researchers in mind, although the mechanism is the same for any project.
 
+![Bubble connector: private repos, published folders, and exchange repos between collaborators.](docs/bubble-connector-diagram.png)
+
 ## Get started
 
 We assume here that you already have a Git repository, although your agent will also know how to set one up from scratch if you don't. The easiest way to get started is to share the link to this repo with your agent.

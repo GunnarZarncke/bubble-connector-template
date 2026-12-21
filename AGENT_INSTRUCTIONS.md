@@ -282,8 +282,8 @@ piece, checked out as a submodule. `SYNTHESIS.md` is where you relate the two, i
 Publication decisions belong to **<OWNER>**. When your user is the owner, ask them. When
 someone else is using the repository, ask the owner before the first publication.
 
-The picture is `bubble-connector-poster.png` at the repository root. It shows two researchers.
-The mechanism is the same for any project.
+The diagram is `docs/bubble-connector-diagram.png` (SVG alongside it). It shows two
+researchers; the mechanism is the same for any project.
 
 ### Explain it when integrating
 
@@ -291,7 +291,7 @@ The first time you set this up in someone's repository, explain the idea before 
 Match what they already know.
 
 - If they have not been talking about remotes or submodules, use the paragraphs above, the
-  poster, and the plain words in **Setup script**. Do not open with `git commit-tree`, and
+  diagram, and the plain words in **Setup script**. Do not open with `git commit-tree`, and
   do not say submodule, pull, commit, or push until you have said the plain meaning.
 - If they already work with git, you may add that a feed is a second history built from one
   folder, and an import is a linked copy you refresh on the schedule they pick. The default
@@ -343,7 +343,7 @@ The example is `knowledge-export/general/`.
 at the bubble connector template. Do not write that file into the export directory.
 
 The host repository's other files — journal, synthesis, agent prompts — follow the workflow
-they picked. The picture of the idea is `bubble-connector-poster.png`.
+they picked. The picture of the idea is `docs/bubble-connector-diagram.png`.
 
 Start relatedness questions in the host project's synthesis notes, or in `SYNTHESIS.md` when
 this template is the project. Follow the recorded **Epistemic integration** choice. Until it
