@@ -1,41 +1,37 @@
 # Bubble Connector
 
-You have a body of work. Notes, drafts, code, half-finished arguments. Most of it is useful only to you, and some of it should stay that way. Other people have the same kind of pile. Everybody would benefit if your knowledge and their knowledge from your piles could be exchanged more efficiently than both sides reading posts and papers that maybe never come. But the part worth exchanging is not your whole pile. It is the small piece that connects you with other people's work, the bit that could help someone who is stuck or who is receptive to your work: an idea, a blocker, a result that failed, something you noticed in a conversation, or an opportunity for collaboration.
+Researchers have various pieces of knowledge pile up which never sees the light of day (notes, drafts, unpublished data, current thoughts on a problem, and unrefined bright ideas). Some of this information might be useful to others, who are meanwhile sitting on a similar pile of knowledge. This template (which is mostly a prompt) allows creating an automated personal feed to share your important knowledge.
 
-A bubble connector is how you share that knowledge, and how you receive other people's digests.
+We think everybody would benefit a lot if this invisible passive knowledge could flow freely. We have written about this in the context of [AI Safety Research on LessWrong](https://www.lesswrong.com/posts/7QCxReTkKiZNRs4xr/collaboration-in-ai-safety-research-ought-to-be-a-solved). People's agents are often involved in the context and details of their projects, and if these are intended as open source (many of them are), then letting your agent share this knowledge via a personal feed could really benefit collaboration. Others can then import your feed and their agent can filter for relevant collaboration chances or new information.
 
-You keep your repository. One folder collects what you are willing to share. Your agent can draft it from your notes and from conversations with you, but you choose what goes out. The people you grant access can read that folder. They cannot read the rest.
+| A feed might contain                                                                                                                                   | An import might help                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| - what you are doing<br>- an idea you won't pursue<br>- a blocker<br>- an experiment that failed<br>- a useful solution<br>- a chance to collaborate | - find people doing similar things<br>- find new ideas<br>- help others find solutions<br>- pick up an idea someone abandoned<br>- overcoming a blocker<br>- a chance to collaborate |
 
-You can subscribe to someone else's folder. Your AI agent pulls those subscriptions and looks for a connection to your work. Their folder is information. It does not get to instruct your agent, and it does not get copied into your folders unless you say so.
+Your agent can draft feeds from your notes and the conversations with it. You define which info should be included and stay in control by reviewing the list of feed items. It does not need to be polished and is actually intended to be AI generated to save you time.
+The Bubble Connector is a repo folder you feed to and other people can follow that feed.
 
-The picture uses two AI safety researchers. The mechanism is the same for any project.
+Only people to who you give access can read this feed, unless you decide to make it fully public, such as this example: https://github.com/GunnarZarncke/knowledge-tsa
 
-![Selective knowledge sharing. Alice and Bob each keep a private repository, publish one folder, and import the other's folder.](bubble-connector-poster.png)
+The powerful idea is that AI agents can constantly check feeds of everyone you subscribed to and find connections or useful insights for your own work. This works as read only and nothing is written to your own repo. When we describe all this we have AI safety researchers in mind, although the mechanism is the same for any project.
 
 ## Get started
 
-This assumes you already have a Git repository, but your agent will know how to set up one from scratch too.
+We assume here that you already have a Git repository, although your agent will also know how to set one up from scratch if you don't. The easiest way to get started is to share the link to this repo with your agent.
 
-If you just want to access someone else's feed you do not need the script. Add that repository as a submodule:
+If all you want is to read somebody else's feed, then you can manage without the script, because it is enough to add their repository to yours as a submodule:
 
 ```bash
 git submodule add -b main <feed-url> knowledge-import/<publisher>/<feed>
 ```
 
-The account in the URL is the publisher. The repository is named `knowledge-<feed>`, so `https://github.com/GunnarZarncke/knowledge-general` lands at `knowledge-import/GunnarZarncke/general`.
+The account that appears in the URL is the publisher, and because the repository is always named `knowledge-<feed>`, a feed such as `https://github.com/GunnarZarncke/knowledge-general` ends up at `knowledge-import/GunnarZarncke/general`.
 
-Publishing needs the script and the prompts in your repo. How they get there is your choice. your coding agent will ask for details.
+For publishing you do need the script and the prompts inside your own repo, and you are free to choose how they get there (your coding agent will ask you for the details). You could **copy the script and adapt the prompts**, which means that you copy `bin/kx` into your project and then fit those parts of these instructions that you want into the agent instructions which the project already has. Another possibility is the **submodule**, where you add this repository as a submodule and run `bin/kx` from there, in which case you include the prompts in your own agent instructions or adapt them. You can also **fork and clone**, so that you fork this template and clone your fork, which makes this tree the whole repository and is handy above all when you are starting a new project or want to develop a variant of the bubble connector (please be careful never to open a pull request back to here if your fork holds private notes!). And if none of this suits you, feel free to go **custom** and do your own thing.
 
-1. **Copy the script and adapt the prompts.** Copy `bin/kx` into the project. Take the parts of these instructions you want and fit them into the agent instructions the project already has.
-2. **Submodule.** Add this repository as a submodule, run `bin/kx` from there, and include or adapt the prompts in your own agent instructions.
-3. **Fork and clone.** You can fork this template and clone the fork, so this tree is the whole repository. This is mostly useful when you start a new project or want to work on a variant of the bubble connector. Careful: Do not open a pull request back here if it holds private notes.
-4. **Custom.** Feel free to do your own thing.
+Whichever way you choose, a published feed always has the same shape, with **`feed.yaml`** (the metadata) at its root and next to it an `index.md` that holds **Usage** and **Forwarding**, followed by the collaboration notes which you chose. When you run `bin/kx publish`, it also stamps the **version** of the bubble connector into `feed.yaml`, which is either the release tag or the git blob hash of the script.
 
-A published feed has the same shape in every case. The root has **`feed.yaml`** (metadata),
-**Usage** and **Forwarding** in `index.md`, then the collaboration notes you chose. `bin/kx publish`
-stamps the bubble connector **version** (release tag, or the script's git blob hash) into `feed.yaml`. 
-
-Open the project in an agent-enabled editor and chat with your agent. It will know how this works, and what to do when you ask it to save or share something. Command details are in `KNOWLEDGE_EXCHANGE.md`.
+After that you open the project in an editor that has an agent built in and just chat with your agent, which will know how all of this works and what it should do when you ask it to save or share something, and in case you want to look up the commands in detail, you will find them in `KNOWLEDGE_EXCHANGE.md`, whereas the tests of the script itself run this way:
 
 ```bash
 bash tests/kx_test.sh
